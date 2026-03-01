@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* SafeDrive AI Dark Design System */
+    --background: 0.10 0.01 250;
+    --foreground: 0.92 0.01 250;
+    --card: 0.14 0.015 250;
+    --card-foreground: 0.92 0.01 250;
+    --popover: 0.16 0.015 250;
+    --popover-foreground: 0.92 0.01 250;
+    --primary: 0.65 0.22 250;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.20 0.02 250;
+    --secondary-foreground: 0.92 0.01 250;
+    --muted: 0.18 0.01 250;
+    --muted-foreground: 0.55 0.02 250;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.10 0.01 250;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --success: 0.65 0.18 145;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.72 0.18 55;
+    --warning-foreground: 0.10 0.01 250;
+    --border: 0.25 0.02 250;
+    --input: 0.20 0.02 250;
+    --ring: 0.65 0.22 250;
+    --chart-1: 0.65 0.22 250;
+    --chart-2: 0.72 0.18 55;
+    --chart-3: 0.65 0.18 145;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.70 0.15 300;
+    --sidebar: 0.12 0.015 250;
+    --sidebar-foreground: 0.92 0.01 250;
+    --sidebar-primary: 0.65 0.22 250;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.18 0.015 250;
+    --sidebar-accent-foreground: 0.92 0.01 250;
+    --sidebar-border: 0.22 0.02 250;
+    --sidebar-ring: 0.65 0.22 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Sora", system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.12 0.015 250);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.28 0.03 250);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.22 250);
+  }
+}
+
+@layer components {
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+    color: oklch(0.65 0.02 250);
+  }
+  .sidebar-link:hover {
+    background: oklch(0.18 0.015 250);
+    color: oklch(0.92 0.01 250);
+  }
+  .sidebar-link.active {
+    background: oklch(0.65 0.22 250 / 0.15);
+    color: oklch(0.65 0.22 250);
+    box-shadow: inset 3px 0 0 oklch(0.65 0.22 250);
+  }
+  .sidebar-link.active .sidebar-icon {
+    color: oklch(0.65 0.22 250);
+  }
+  
+  .stat-card {
+    @apply rounded-xl p-5 relative overflow-hidden;
+    background: oklch(0.14 0.015 250);
+    border: 1px solid oklch(0.25 0.02 250);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-1px);
+  }
+  .stat-card.alert-glow {
+    box-shadow: 0 0 20px oklch(0.55 0.22 25 / 0.4), 0 0 40px oklch(0.55 0.22 25 / 0.15);
+    border-color: oklch(0.55 0.22 25 / 0.5);
+  }
+  .stat-card.primary-glow {
+    box-shadow: 0 0 20px oklch(0.65 0.22 250 / 0.3), 0 0 40px oklch(0.65 0.22 250 / 0.1);
+    border-color: oklch(0.65 0.22 250 / 0.4);
+  }
+  
+  .severity-critical {
+    background: oklch(0.55 0.22 25 / 0.15);
+    color: oklch(0.75 0.22 25);
+    border: 1px solid oklch(0.55 0.22 25 / 0.4);
+  }
+  .severity-high {
+    background: oklch(0.72 0.18 55 / 0.15);
+    color: oklch(0.80 0.18 55);
+    border: 1px solid oklch(0.72 0.18 55 / 0.4);
+  }
+  .severity-medium {
+    background: oklch(0.82 0.15 80 / 0.15);
+    color: oklch(0.82 0.15 80);
+    border: 1px solid oklch(0.82 0.15 80 / 0.4);
+  }
+  .severity-low {
+    background: oklch(0.55 0.02 250 / 0.15);
+    color: oklch(0.70 0.02 250);
+    border: 1px solid oklch(0.55 0.02 250 / 0.3);
+  }
+
+  .status-normal {
+    background: oklch(0.65 0.18 145 / 0.15);
+    color: oklch(0.75 0.18 145);
+    border: 1px solid oklch(0.65 0.18 145 / 0.4);
+  }
+  .status-braking {
+    background: oklch(0.72 0.18 55 / 0.15);
+    color: oklch(0.80 0.18 55);
+    border: 1px solid oklch(0.72 0.18 55 / 0.4);
+  }
+  .status-accident {
+    background: oklch(0.55 0.22 25 / 0.20);
+    color: oklch(0.75 0.22 25);
+    border: 1px solid oklch(0.55 0.22 25 / 0.5);
+  }
+  .status-reckless {
+    background: oklch(0.70 0.15 300 / 0.15);
+    color: oklch(0.78 0.15 300);
+    border: 1px solid oklch(0.70 0.15 300 / 0.4);
+  }
+  .status-speeding {
+    background: oklch(0.65 0.22 250 / 0.15);
+    color: oklch(0.75 0.22 250);
+    border: 1px solid oklch(0.65 0.22 250 / 0.4);
+  }
+}
+
+@layer utilities {
+  .text-primary-color {
+    color: oklch(0.65 0.22 250);
+  }
+  .text-accent-color {
+    color: oklch(0.80 0.18 55);
+  }
+  .text-danger-color {
+    color: oklch(0.75 0.22 25);
+  }
+  .text-success-color {
+    color: oklch(0.75 0.18 145);
+  }
+  .text-muted-color {
+    color: oklch(0.55 0.02 250);
+  }
+  .bg-card-surface {
+    background: oklch(0.14 0.015 250);
+  }
+  .bg-sidebar-surface {
+    background: oklch(0.12 0.015 250);
+  }
+  .border-subtle {
+    border-color: oklch(0.25 0.02 250);
+  }
+  .glow-blue {
+    box-shadow: 0 0 15px oklch(0.65 0.22 250 / 0.4);
+  }
+  .glow-red {
+    box-shadow: 0 0 15px oklch(0.55 0.22 25 / 0.5);
+  }
+  .glow-amber {
+    box-shadow: 0 0 15px oklch(0.72 0.18 55 / 0.4);
+  }
+  .glow-green {
+    box-shadow: 0 0 15px oklch(0.65 0.18 145 / 0.4);
+  }
+}
+
+/* Pulse glow animation for alert cards */
+@keyframes pulse-glow-red {
+  0%, 100% { box-shadow: 0 0 10px oklch(0.55 0.22 25 / 0.3); }
+  50% { box-shadow: 0 0 25px oklch(0.55 0.22 25 / 0.7), 0 0 50px oklch(0.55 0.22 25 / 0.3); }
+}
+@keyframes pulse-glow-amber {
+  0%, 100% { box-shadow: 0 0 10px oklch(0.72 0.18 55 / 0.3); }
+  50% { box-shadow: 0 0 25px oklch(0.72 0.18 55 / 0.7), 0 0 50px oklch(0.72 0.18 55 / 0.3); }
+}
+@keyframes pulse-glow-blue {
+  0%, 100% { box-shadow: 0 0 8px oklch(0.65 0.22 250 / 0.3); }
+  50% { box-shadow: 0 0 20px oklch(0.65 0.22 250 / 0.6); }
+}
+@keyframes slide-in-top {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-glow-red {
+  animation: pulse-glow-red 2s ease-in-out infinite;
+  border-color: oklch(0.55 0.22 25 / 0.5) !important;
+}
+.animate-pulse-glow-amber {
+  animation: pulse-glow-amber 2s ease-in-out infinite;
+  border-color: oklch(0.72 0.18 55 / 0.5) !important;
+}
+.animate-pulse-glow-blue {
+  animation: pulse-glow-blue 2s ease-in-out infinite;
+}
+.animate-slide-in {
+  animation: slide-in-top 0.3s ease-out;
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
